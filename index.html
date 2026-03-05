@@ -4,6 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thiệp Mời Tiệc Báo Hỷ Phúc Duy & Thảo Nguyên</title>
+
+  <!-- ─── Open Graph (Facebook, Zalo, iMessage, Telegram...) ─── -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="💍 Phúc Duy & Thảo Nguyên — Tiệc Báo Hỷ 04.04.2026" />
+  <meta property="og:description" content="Thật hạnh phúc và vinh dự khi chào đón mọi người trong ngày vui của chúng mình 🥰 Kính mời bạn đến chung vui cùng chúng mình!" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&h=630&fit=crop&q=80" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Thiệp cưới Phúc Duy & Thảo Nguyên - 04/04/2026" />
+  <meta property="og:locale" content="vi_VN" />
+
+  <!-- ─── Twitter Card ─── -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="💍 Phúc Duy & Thảo Nguyên — Tiệc Báo Hỷ 04.04.2026" />
+  <meta name="twitter:description" content="Thật hạnh phúc và vinh dự khi chào đón mọi người trong ngày vui của chúng mình 🥰" />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&h=630&fit=crop&q=80" />
+
+  <!-- ─── General SEO ─── -->
+  <meta name="description" content="Thật hạnh phúc và vinh dự khi chào đón mọi người trong ngày vui của chúng mình. Tiệc Báo Hỷ Phúc Duy & Thảo Nguyên — 17:30 ngày 04/04/2026 tại Nhà Hàng Đồng Xanh, Gò Vấp, TP.HCM." />
+  <meta name="keywords" content="thiệp cưới, Phúc Duy, Thảo Nguyên, tiệc báo hỷ, đám cưới 2026" />
+  <meta name="author" content="Phúc Duy & Thảo Nguyên" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -547,26 +568,32 @@
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: 200px 200px;
+      grid-template-rows: 260px 260px;
       gap: 8px;
       border-radius: 4px;
       overflow: hidden;
     }
 
     .gallery-cell {
-      background: linear-gradient(135deg, #e8d8c0, #d4c0a0);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Great Vibes', cursive;
-      font-size: 1.5rem;
-      color: rgba(90,50,20,0.3);
+      overflow: hidden;
+      position: relative;
+      background: #d4c0a0;
     }
 
     .gallery-cell:first-child {
       grid-row: span 2;
-      background: linear-gradient(135deg, #c8b090, #b89878);
-      font-size: 2rem;
+    }
+
+    .gallery-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-cell:hover img {
+      transform: scale(1.06);
     }
 
     /* ─── TIMELINE ─── */
@@ -1215,12 +1242,11 @@
   <div class="gold-divider"></div>
 
   <div class="gallery-placeholder">
-    <div class="gallery-cell" style="background:linear-gradient(135deg,#c8b090,#a08060)">📸</div>
-    <div class="gallery-cell">📷</div>
-    <div class="gallery-cell" style="background:linear-gradient(135deg,#d4b898,#b89870)">💑</div>
-    <div class="gallery-cell" style="background:linear-gradient(135deg,#e0c8a8,#c8a880)">🌹</div>
-    <div class="gallery-cell">💍</div>
-    <div class="gallery-cell" style="background:linear-gradient(135deg,#ccc0a8,#b0a080)">🕊️</div>
+    <div class="gallery-cell"><img src="https://i.ibb.co/MdYx919/4cfac34c-0679-4f01-bf2e-a889b9d3b3c6.jpg" alt="Ảnh cưới 1"></div>
+    <div class="gallery-cell"><img src="https://i.ibb.co/pBLNy5Gc/609fdd9d-4425-4e72-aca6-86c87c17d9cc.jpg" alt="Ảnh cưới 2"></div>
+    <div class="gallery-cell"><img src="https://i.ibb.co/5XmLLncg/c4418153-09ad-46fb-b128-0cb79b38f43c.jpg" alt="Ảnh cưới 3"></div>
+    <div class="gallery-cell"><img src="https://i.ibb.co/MdYx919/4cfac34c-0679-4f01-bf2e-a889b9d3b3c6.jpg" alt="Ảnh cưới 4"></div>
+    <div class="gallery-cell"><img src="https://i.ibb.co/7dGC6Gpc/288b7aab-aa59-415b-b4a1-fd8c1abdf84a.jpg" alt="Ảnh cưới 5"></div>
   </div>
   <p style="text-align:center;margin-top:20px;color:#bbb;font-size:0.8rem;font-style:italic;">Album ảnh cưới của chúng mình</p>
 </section>
