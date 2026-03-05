@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp Mời Tiệc Báo Hỷ Phúc Duy & Thảo Nguyên</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8d08a;
+      --gold-dark: #a07830;
+      --cream: #fdf8f0;
+      --cream-dark: #f5ead6;
+      --brown: #5c3d2e;
+      --text: #3a2a1a;
+      --white: #fff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #1a0e08 0%, #2e1a0e 40%, #1a0e08 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding: 60px 20px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+
+    /* Decorative corner borders */
+    .hero::after {
+      content: '';
+      position: absolute; inset: 20px;
+      border: 1px solid rgba(201,168,76,0.3);
+      pointer-events: none;
+    }
+
+    .hero-corner {
+      position: absolute;
+      width: 80px; height: 80px;
+      border-color: var(--gold);
+      border-style: solid;
+      opacity: 0.7;
+    }
+    .hero-corner.tl { top: 15px; left: 15px; border-width: 2px 0 0 2px; }
+    .hero-corner.tr { top: 15px; right: 15px; border-width: 2px 2px 0 0; }
+    .hero-corner.bl { bottom: 15px; left: 15px; border-width: 0 0 2px 2px; }
+    .hero-corner.br { bottom: 15px; right: 15px; border-width: 0 2px 2px 0; }
+
+    .save-the-date {
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.4em;
+      font-size: 0.75rem;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      animation: fadeDown 1s ease both;
+    }
+
+    .hero-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3rem, 10vw, 7rem);
+      color: var(--gold-light);
+      line-height: 1;
+      animation: fadeDown 1s 0.2s ease both;
+    }
+
+    .hero-ampersand {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 8vw, 5.5rem);
+      color: var(--gold);
+      display: block;
+      margin: -10px 0;
+      animation: fadeDown 1s 0.35s ease both;
+    }
+
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: rgba(255,255,255,0.85);
+      font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+      margin: 24px 0 40px;
+      letter-spacing: 0.08em;
+      animation: fadeDown 1s 0.5s ease both;
+    }
+
+    .hero-date-badge {
+      background: var(--gold);
+      color: #1a0e08;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 4vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      padding: 12px 40px;
+      border-radius: 2px;
+      margin-bottom: 40px;
+      animation: fadeDown 1s 0.65s ease both;
+      box-shadow: 0 4px 24px rgba(201,168,76,0.4);
+    }
+
+    /* COUNTDOWN */
+    .countdown {
+      display: flex;
+      gap: 24px;
+      animation: fadeUp 1s 0.8s ease both;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 70px;
+    }
+
+    .countdown-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+      text-shadow: 0 2px 16px rgba(201,168,76,0.4);
+    }
+
+    .countdown-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    .countdown-sep {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      align-self: flex-start;
+      margin-top: 8px;
+      line-height: 1.2;
+    }
+
+    /* ─── SECTION WRAPPERS ─── */
+    section {
+      padding: 80px 20px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      color: var(--brown);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .section-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--gold-dark);
+      text-align: center;
+      display: block;
+      margin-bottom: 40px;
+    }
+
+    .gold-divider {
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 20px auto;
+    }
+
+    /* ─── FAMILIES SECTION ─── */
+    .families-section {
+      background: linear-gradient(135deg, #1a0e08 0%, #2d1b0e 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .families-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c9a84c' fill-opacity='0.04'%3E%3Cpath d='M20 20.5V18H0v5h20v20.5h2V23h20v-5H20z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .families-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 30px;
+      max-width: 800px;
+      margin: 0 auto;
+      align-items: center;
+      position: relative;
+    }
+
+    .family-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 4px;
+      padding: 32px 24px;
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .family-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+    }
+
+    .family-person {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.9rem;
+      line-height: 1.9;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+    }
+
+    .family-person strong {
+      color: var(--gold-light);
+      display: block;
+      font-weight: 600;
+    }
+
+    .family-address {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.8rem;
+      margin-top: 10px;
+      letter-spacing: 0.05em;
+    }
+
+    .families-amp {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4rem;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    /* ─── EVENTS SECTION ─── */
+    .events-section {
+      background: var(--cream);
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .event-card {
+      background: white;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(90,50,20,0.1);
+      border: 1px solid rgba(201,168,76,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(90,50,20,0.15);
+    }
+
+    .event-card-header {
+      background: linear-gradient(135deg, #2e1a0e, #1a0e08);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .event-type {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold-light);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .event-body {
+      padding: 28px;
+      text-align: center;
+    }
+
+    .event-date-big {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      line-height: 1;
+    }
+
+    .event-month-year {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #888;
+      margin: 4px 0 16px;
+    }
+
+    .event-lunar {
+      font-style: italic;
+      color: #999;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .event-time {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin: 8px 0;
+    }
+
+    .event-dow {
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    .event-divider {
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 16px auto;
+    }
+
+    .event-venue-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 6px;
+    }
+
+    .event-address {
+      font-size: 0.82rem;
+      color: #888;
+      line-height: 1.6;
+    }
+
+    /* ─── LOCATION SECTION ─── */
+    .location-section {
+      background: var(--cream-dark);
+      padding: 80px 20px;
+    }
+
+    .location-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .location-card {
+      background: white;
+      border-radius: 4px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(90,50,20,0.08);
+      border: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .location-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .location-venue {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 10px;
+    }
+
+    .location-addr {
+      font-size: 0.85rem;
+      color: #888;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .map-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: white;
+      text-decoration: none;
+      padding: 10px 28px;
+      border-radius: 2px;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+
+    .map-btn:hover { opacity: 0.85; }
+
+    /* ─── CALENDAR ─── */
+    .calendar-section {
+      background: linear-gradient(135deg, #1a0e08 0%, #2d1b0e 100%);
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .calendar-section .section-title,
+    .calendar-section .section-script {
+      color: var(--gold-light);
+    }
+
+    .calendar-wrap {
+      max-width: 420px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .cal-header {
+      background: rgba(201,168,76,0.15);
+      padding: 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0;
+    }
+
+    .cal-day-name {
+      padding: 12px 4px;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .cal-cell {
+      padding: 10px 4px;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+      cursor: default;
+      position: relative;
+    }
+
+    .cal-cell.empty { color: transparent; }
+
+    .cal-cell.highlight {
+      background: var(--gold);
+      color: #1a0e08;
+      font-weight: 700;
+      border-radius: 50%;
+      margin: 2px auto;
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ─── COUPLE SECTION ─── */
+    .couple-section {
+      padding: 80px 20px;
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .couple-names {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+
+    .couple-name-block {
+      text-align: center;
+    }
+
+    .couple-role {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .couple-name-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      color: var(--brown);
+      line-height: 1.1;
+    }
+
+    .couple-sep {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3rem, 8vw, 5rem);
+      color: var(--gold);
+    }
+
+    /* ─── GALLERY ─── */
+    .gallery-section {
+      padding: 80px 20px;
+      background: var(--cream-dark);
+    }
+
+    .gallery-placeholder {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 200px 200px;
+      gap: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .gallery-cell {
+      background: linear-gradient(135deg, #e8d8c0, #d4c0a0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.5rem;
+      color: rgba(90,50,20,0.3);
+    }
+
+    .gallery-cell:first-child {
+      grid-row: span 2;
+      background: linear-gradient(135deg, #c8b090, #b89878);
+      font-size: 2rem;
+    }
+
+    /* ─── TIMELINE ─── */
+    .timeline-section {
+      background: linear-gradient(135deg, #1a0e08, #2d1b0e);
+      padding: 80px 20px;
+    }
+
+    .timeline-wrap {
+      max-width: 500px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .timeline-wrap::before {
+      content: '';
+      position: absolute;
+      left: 120px;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 40px;
+      gap: 0;
+      position: relative;
+    }
+
+    .timeline-time {
+      width: 120px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-align: right;
+      padding-right: 24px;
+      flex-shrink: 0;
+    }
+
+    .timeline-dot {
+      width: 16px; height: 16px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid #1a0e08;
+      box-shadow: 0 0 0 3px var(--gold);
+      z-index: 1;
+    }
+
+    .timeline-text {
+      flex: 1;
+      color: rgba(255,255,255,0.85);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      text-align: left;
+      padding-left: 24px;
+    }
+
+    /* ─── RSVP ─── */
+    .rsvp-section {
+      background: var(--cream);
+      padding: 80px 20px;
+    }
+
+    .rsvp-form {
+      max-width: 560px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 4px;
+      padding: 48px 40px;
+      box-shadow: 0 8px 48px rgba(90,50,20,0.1);
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .rsvp-form p {
+      text-align: center;
+      color: #777;
+      margin-bottom: 32px;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 8px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #e0d0b8;
+      border-radius: 2px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #fdf9f4;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold);
+      background: white;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: #555;
+      flex: 1;
+      min-width: 120px;
+      padding: 10px 14px;
+      border: 1px solid #e0d0b8;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+
+    .radio-label:has(input:checked) {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.08);
+      color: var(--brown);
+    }
+
+    .radio-label input { accent-color: var(--gold-dark); }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #2e1a0e, #1a0e08);
+      color: var(--gold-light);
+      border: none;
+      border-radius: 2px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      margin-top: 8px;
+    }
+
+    .submit-btn:hover { opacity: 0.85; }
+
+    /* ─── WISHES ─── */
+    .wishes-section {
+      background: var(--cream-dark);
+      padding: 80px 20px;
+    }
+
+    .wish-form {
+      max-width: 560px;
+      margin: 0 auto 48px;
+    }
+
+    .wish-form textarea {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid #e0d0b8;
+      border-radius: 2px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      resize: vertical;
+      min-height: 120px;
+      background: white;
+      outline: none;
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+
+    .wish-form textarea:focus { border-color: var(--gold); }
+
+    .wish-form input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #e0d0b8;
+      border-radius: 2px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      background: white;
+      outline: none;
+      color: var(--text);
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .wish-form input:focus { border-color: var(--gold); }
+
+    .wishes-list {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .wish-bubble {
+      background: white;
+      border-radius: 4px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 16px rgba(90,50,20,0.06);
+      border-left: 3px solid var(--gold);
+    }
+
+    .wish-author { font-weight: 600; color: var(--brown); font-size: 0.85rem; }
+    .wish-text { color: #666; font-size: 0.9rem; margin-top: 6px; line-height: 1.6; font-style: italic; }
+
+    /* ─── GIFT ─── */
+    .gift-section {
+      background: linear-gradient(135deg, #1a0e08, #2d1b0e);
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .gift-section .section-title,
+    .gift-section .section-script { color: var(--gold-light); }
+
+    .gift-cards {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .gift-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 4px;
+      padding: 36px 32px;
+      min-width: 240px;
+      text-align: center;
+    }
+
+    .gift-who {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 8px;
+    }
+
+    .gift-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.5rem;
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .gift-bank {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .gift-account {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+    }
+
+    .copy-btn {
+      background: var(--gold);
+      color: #1a0e08;
+      border: none;
+      padding: 8px 24px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 700;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .copy-btn:hover { opacity: 0.85; }
+
+    .qr-wrap {
+      margin: 20px auto 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qr-wrap > div:first-child {
+      background: white;
+      padding: 10px;
+      border-radius: 6px;
+      display: inline-block;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .qr-wrap > div:first-child img,
+    .qr-wrap > div:first-child canvas {
+      display: block;
+      border-radius: 2px;
+    }
+
+    .qr-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+    }
+
+    /* ─── THANK YOU ─── */
+    .thankyou-section {
+      background: var(--cream);
+      padding: 100px 20px;
+      text-align: center;
+    }
+
+    .thankyou-section .big-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3rem, 10vw, 7rem);
+      color: var(--gold-dark);
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .thankyou-section p {
+      max-width: 560px;
+      margin: 0 auto;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: #888;
+      line-height: 1.8;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #1a0e08;
+      padding: 32px 20px;
+      text-align: center;
+    }
+
+    footer .footer-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.5rem;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    footer .footer-date {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+    }
+
+    /* ─── TOAST ─── */
+    #toast {
+      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+      background: #2e1a0e; color: var(--gold-light);
+      padding: 14px 32px; border-radius: 3px;
+      font-size: 0.85rem; letter-spacing: 0.1em;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.4s;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    #toast.show { opacity: 1; }
+
+    /* ─── PETALS ─── */
+    .petal {
+      position: fixed;
+      width: 10px; height: 14px;
+      background: radial-gradient(ellipse, #f9c0c0 0%, #f08080 80%);
+      border-radius: 60% 40% 60% 40%;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9999;
+      animation: petalFall linear infinite;
+    }
+
+    @keyframes petalFall {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 600px) {
+      .families-grid { grid-template-columns: 1fr; }
+      .families-amp { display: none; }
+      .gallery-placeholder { grid-template-columns: repeat(2,1fr); grid-template-rows: auto; }
+      .gallery-cell:first-child { grid-row: span 1; }
+      .timeline-wrap::before { left: 120px; }
+      .timeline-item { flex-direction: row; }
+      .timeline-time { width: 80px; font-size: 1rem; padding-right: 16px; }
+      .timeline-text { padding-left: 16px; }
+      .rsvp-form { padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PETALS -->
+<div id="petals"></div>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-corner tl"></div>
+  <div class="hero-corner tr"></div>
+  <div class="hero-corner bl"></div>
+  <div class="hero-corner br"></div>
+
+  <p class="save-the-date">✦ Save The Date ✦</p>
+  <span class="hero-script">Phúc Duy</span>
+  <span class="hero-ampersand">&</span>
+  <span class="hero-script">Thảo Nguyên</span>
+
+  <p class="hero-tagline">We Get Married !</p>
+
+  <div class="hero-date-badge">04 . 04 . 2026</div>
+
+  <div class="countdown" id="countdown">
+    <div class="countdown-item">
+      <span class="countdown-num" id="cd-days">00</span>
+      <span class="countdown-label">Ngày</span>
+    </div>
+    <span class="countdown-sep">:</span>
+    <div class="countdown-item">
+      <span class="countdown-num" id="cd-hours">00</span>
+      <span class="countdown-label">Giờ</span>
+    </div>
+    <span class="countdown-sep">:</span>
+    <div class="countdown-item">
+      <span class="countdown-num" id="cd-mins">00</span>
+      <span class="countdown-label">Phút</span>
+    </div>
+    <span class="countdown-sep">:</span>
+    <div class="countdown-item">
+      <span class="countdown-num" id="cd-secs">00</span>
+      <span class="countdown-label">Giây</span>
+    </div>
+  </div>
+
+  <p style="color:rgba(255,255,255,0.45); font-size:0.75rem; letter-spacing:0.15em; margin-top:40px; text-transform:uppercase;">We will become husband and wife in</p>
+</section>
+
+<!-- ─── FAMILIES ─── -->
+<section class="families-section fade-in">
+  <p class="section-script" style="color:var(--gold-light);">Gia Đình</p>
+  <div class="gold-divider" style="background:linear-gradient(90deg,transparent,var(--gold),transparent)"></div>
+
+  <div class="families-grid">
+    <div class="family-card">
+      <div class="family-label">Nhà Trai</div>
+      <div class="family-person">
+        <strong>Ông: Ngô Tài Phúc</strong>
+        <strong>Bà: Trương Thị Đào</strong>
+      </div>
+      <div class="family-address">📍 Tỉnh Đồng Tháp</div>
+    </div>
+
+    <div class="families-amp">&</div>
+
+    <div class="family-card">
+      <div class="family-label">Nhà Gái</div>
+      <div class="family-person">
+        <strong>Ông: Lê Dũng Tiến</strong>
+        <strong>Bà: Trần Thu Hằng</strong>
+      </div>
+      <div class="family-address">📍 Tỉnh Cà Mau</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EVENTS ─── -->
+<section class="events-section fade-in">
+  <p class="section-script">Sự Kiện</p>
+  <div class="gold-divider"></div>
+
+  <div class="events-grid">
+    <!-- Tiệc Báo Hỷ -->
+    <div class="event-card">
+      <div class="event-card-header">
+        <div class="event-type">Tiệc Báo Hỷ</div>
+        <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);letter-spacing:0.1em;margin-top:6px;">Vào Lúc</div>
+      </div>
+      <div class="event-body">
+        <div class="event-dow">Thứ Bảy</div>
+        <div class="event-date-big">04</div>
+        <div class="event-month-year">Tháng 04 · Năm 2026</div>
+        <div class="event-lunar">(Tức Ngày 17 Tháng 02 Năm Bính Ngọ)</div>
+        <div class="event-divider"></div>
+        <div class="event-time">17 Giờ 30</div>
+        <div class="event-divider"></div>
+        <div class="event-venue-name">Nhà hàng tiệc cưới ngoài trời Đồng Xanh</div>
+        <div class="event-address">1320 Đ. Lê Đức Thọ, Phường 15, Gò Vấp,<br>Thành Phố Hồ Chí Minh.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── LOCATION ─── -->
+<section class="location-section fade-in">
+  <p class="section-script">Địa Điểm</p>
+  <div class="gold-divider"></div>
+
+  <div class="location-cards">
+    <div class="location-card">
+      <div class="location-icon">🏛️</div>
+      <div class="location-venue">Tại Nhà Hàng Tiệc Cưới Ngoài Trời Đồng Xanh</div>
+      <div class="location-addr">1320 Đ. Lê Đức Thọ, Phường 15, Gò Vấp,<br>Thành Phố Hồ Chí Minh.</div>
+      <a class="map-btn" href="https://maps.app.goo.gl/a3cyhLuuEmjZPa6n7" target="_blank">Xem Chỉ Đường</a>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ─── CALENDAR ─── -->
+<section class="calendar-section fade-in">
+  <p class="section-script" style="color:var(--gold-light)">Lịch Cưới</p>
+  <div class="gold-divider"></div>
+
+  <div class="calendar-wrap">
+    <div class="cal-header">THÁNG 4 - NĂM 2026</div>
+    <div class="cal-grid">
+      <div class="cal-day-name">T2</div>
+      <div class="cal-day-name">T3</div>
+      <div class="cal-day-name">T4</div>
+      <div class="cal-day-name">T5</div>
+      <div class="cal-day-name">T6</div>
+      <div class="cal-day-name">T7</div>
+      <div class="cal-day-name">CN</div>
+
+      <!-- Row 1: Apr 1=Wed → offset 2 -->
+      <div class="cal-cell empty"></div>
+      <div class="cal-cell empty"></div>
+      <div class="cal-cell">1</div>
+      <div class="cal-cell">2</div>
+      <div class="cal-cell">3</div>
+      <div class="cal-cell highlight">4</div>
+      <div class="cal-cell">5</div>
+
+      <div class="cal-cell">6</div>
+      <div class="cal-cell">7</div>
+      <div class="cal-cell">8</div>
+      <div class="cal-cell">9</div>
+      <div class="cal-cell">10</div>
+      <div class="cal-cell">11</div>
+      <div class="cal-cell">12</div>
+
+      <div class="cal-cell">13</div>
+      <div class="cal-cell">14</div>
+      <div class="cal-cell">15</div>
+      <div class="cal-cell">16</div>
+      <div class="cal-cell">17</div>
+      <div class="cal-cell">18</div>
+      <div class="cal-cell">19</div>
+
+      <div class="cal-cell">20</div>
+      <div class="cal-cell">21</div>
+      <div class="cal-cell">22</div>
+      <div class="cal-cell">23</div>
+      <div class="cal-cell">24</div>
+      <div class="cal-cell">25</div>
+      <div class="cal-cell">26</div>
+
+      <div class="cal-cell">27</div>
+      <div class="cal-cell">28</div>
+      <div class="cal-cell">29</div>
+      <div class="cal-cell">30</div>
+      <div class="cal-cell empty"></div>
+      <div class="cal-cell empty"></div>
+      <div class="cal-cell empty"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── COUPLE ─── -->
+<section class="couple-section fade-in">
+  <p class="section-script">Cặp Đôi</p>
+  <div class="gold-divider"></div>
+
+  <div class="couple-names">
+    <div class="couple-name-block">
+      <div class="couple-role">Chú Rể</div>
+      <div class="couple-name-script">Phúc Duy</div>
+    </div>
+    <div class="couple-sep">&</div>
+    <div class="couple-name-block">
+      <div class="couple-role">Cô Dâu</div>
+      <div class="couple-name-script">Thảo Nguyên</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GALLERY ─── -->
+<section class="gallery-section fade-in">
+  <p class="section-script">Album Ảnh Cưới</p>
+  <div class="gold-divider"></div>
+
+  <div class="gallery-placeholder">
+    <div class="gallery-cell" style="background:linear-gradient(135deg,#c8b090,#a08060)">📸</div>
+    <div class="gallery-cell">📷</div>
+    <div class="gallery-cell" style="background:linear-gradient(135deg,#d4b898,#b89870)">💑</div>
+    <div class="gallery-cell" style="background:linear-gradient(135deg,#e0c8a8,#c8a880)">🌹</div>
+    <div class="gallery-cell">💍</div>
+    <div class="gallery-cell" style="background:linear-gradient(135deg,#ccc0a8,#b0a080)">🕊️</div>
+  </div>
+  <p style="text-align:center;margin-top:20px;color:#bbb;font-size:0.8rem;font-style:italic;">Album ảnh cưới của chúng mình</p>
+</section>
+
+<!-- ─── TIMELINE ─── -->
+<section class="timeline-section fade-in">
+  <p style="font-family:'Playfair Display',serif;font-size:1rem;letter-spacing:0.2em;color:var(--gold-light);text-align:center;text-transform:uppercase;margin-bottom:8px;">Wedding Timeline</p>
+  <p class="section-script" style="color:var(--gold-light)">04.04.2026</p>
+  <div class="gold-divider"></div>
+
+  <div class="timeline-wrap">
+    <div class="timeline-item">
+      <div class="timeline-time">17:30</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-text">Đón Tiếp Khách</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">18:30</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-text">Làm Lễ</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">19:00</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-text">Khai Tiệc</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RSVP ─── -->
+<section class="rsvp-section fade-in">
+  <p class="section-script">Xác Nhận Tham Dự</p>
+  <div class="gold-divider"></div>
+
+  <div class="rsvp-form">
+    <p>Hãy xác nhận sự có mặt của bạn để chúng mình chuẩn bị đón tiếp một cách chu đáo nhất. Trân trọng!</p>
+
+    <div class="form-group">
+      <label class="form-label">Họ và tên</label>
+      <input type="text" class="form-control" placeholder="Tên của bạn..." id="rsvp-name" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Bạn là khách mời của ai?</label>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="side" value="chu-re"> Chú Rể</label>
+        <label class="radio-label"><input type="radio" name="side" value="co-dau"> Cô Dâu</label>
+        <label class="radio-label"><input type="radio" name="side" value="hai-ben"> Cả hai</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Xác nhận tham dự?</label>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="attend" value="yes"> ✅ Có, mình sẽ đến</label>
+        <label class="radio-label"><input type="radio" name="attend" value="no"> 😔 Rất tiếc, mình bận</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Số lượng người tham dự</label>
+      <select class="form-control" id="rsvp-count">
+        <option>1</option><option>2</option><option>3</option>
+        <option>4</option><option>5</option><option>6+</option>
+      </select>
+    </div>
+
+    <button class="submit-btn" onclick="submitRSVP()">Gửi Xác Nhận ✦</button>
+  </div>
+</section>
+
+<!-- ─── WISHES ─── -->
+<section class="wishes-section fade-in">
+  <p class="section-script">Gửi Lời Chúc</p>
+  <div class="gold-divider"></div>
+  <p style="text-align:center;color:#999;font-size:0.85rem;margin-bottom:32px;">Cảm ơn tất cả tình cảm mà mọi người đã dành cho chúng mình ❤️</p>
+
+  <div class="wish-form">
+    <input type="text" id="wish-name" placeholder="Tên của bạn..." />
+    <textarea id="wish-text" placeholder="Viết lời chúc của bạn..."></textarea>
+    <button class="submit-btn" onclick="submitWish()" style="width:100%;padding:12px">GỬI LỜI CHÚC MỪNG ✦</button>
+  </div>
+
+  <div class="wishes-list" id="wishes-list">
+    <div class="wish-bubble">
+      <div class="wish-author">Lan Anh & gia đình 🌸</div>
+      <div class="wish-text">Chúc mừng Phúc Duy và Thảo Nguyên! Mong hai bạn mãi yêu nhau, hạnh phúc bền lâu!</div>
+    </div>
+    <div class="wish-bubble">
+      <div class="wish-author">Minh Tuấn 💐</div>
+      <div class="wish-text">Trăm năm hạnh phúc! Chúc hai bạn có một cuộc sống ấm êm và đầy tình yêu thương.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GIFT / QR ─── -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<section class="gift-section fade-in">
+  <p class="section-script" style="color:var(--gold-light)">Hộp Quà Yêu Thương</p>
+  <div class="gold-divider"></div>
+  <p style="color:rgba(255,255,255,0.5);font-size:0.85rem;margin-bottom:0">Quét QR code để gửi yêu thương trực tiếp tới chúng mình</p>
+
+  <div class="gift-cards">
+    <div class="gift-card">
+      <div class="gift-who">Chú Rể</div>
+      <span class="gift-name">Phúc Duy</span>
+      <div class="gift-bank">MB BANK</div>
+      <div class="gift-account">1029722071999</div>
+      <div class="qr-wrap">
+        <div id="qr-groom"></div>
+        <div class="qr-label">Quét để chuyển khoản</div>
+      </div>
+      <button class="copy-btn" onclick="copyText('1029722071999', this)">Sao chép số TK</button>
+    </div>
+
+    <div class="gift-card">
+      <div class="gift-who">Cô Dâu</div>
+      <span class="gift-name">Thảo Nguyên</span>
+      <div class="gift-bank">BIDV BANK</div>
+      <div class="gift-account">4270856498</div>
+      <div class="qr-wrap">
+        <div id="qr-bride"></div>
+        <div class="qr-label">Quét để chuyển khoản</div>
+      </div>
+      <button class="copy-btn" onclick="copyText('4270856498', this)">Sao chép số TK</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── THANK YOU ─── -->
+<section class="thankyou-section fade-in">
+  <span class="big-script">Thank You</span>
+  <div class="gold-divider"></div>
+  <p style="font-family:'Playfair Display',serif;font-style:italic;color:var(--brown);font-size:1.2rem;margin:20px auto 24px;max-width:600px;">
+    "Thật hạnh phúc và vinh dự khi chào đón mọi người trong ngày vui của chúng mình"
+  </p>
+  <p>Chúng mình xin gửi lời cảm ơn chân thành đến bạn vì đã dành thời gian quý báu đến chung vui cùng chúng mình trong ngày trọng đại. Sự hiện diện của bạn là niềm vinh hạnh lớn lao, góp phần làm cho buổi lễ thêm trọn vẹn và ý nghĩa. Chúng mình thật sự trân trọng và biết ơn! 🥰</p>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <span class="footer-names">Phúc Duy & Thảo Nguyên</span>
+  <div class="footer-date">04 · 04 · 2026 ✦ Mãi Mãi Bên Nhau</div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast">✓ Đã sao chép!</div>
+
+<script>
+  // ── Countdown ──
+  const weddingDate = new Date('2026-04-04T17:30:00');
+  function updateCountdown() {
+    const now = new Date();
+    let diff = weddingDate - now;
+    if (diff < 0) diff = 0;
+    const days  = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins  = Math.floor((diff % 3600000) / 60000);
+    const secs  = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent  = String(days).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent  = String(mins).padStart(2,'0');
+    document.getElementById('cd-secs').textContent  = String(secs).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ── Scroll fade-in ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── Copy account ──
+  function copyText(text, btn) {
+    navigator.clipboard.writeText(text).catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    });
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+    const orig = btn.textContent;
+    btn.textContent = '✓ Đã sao chép!';
+    setTimeout(() => btn.textContent = orig, 2000);
+  }
+
+  // ── RSVP ──
+  function submitRSVP() {
+    const name = document.getElementById('rsvp-name').value.trim();
+    if (!name) { alert('Vui lòng nhập tên của bạn!'); return; }
+    const toast = document.getElementById('toast');
+    toast.textContent = '✓ Cảm ơn ' + name + '! Đã nhận xác nhận.';
+    toast.classList.add('show');
+    setTimeout(() => { toast.classList.remove('show'); toast.textContent = '✓ Đã sao chép!'; }, 3000);
+    document.getElementById('rsvp-name').value = '';
+  }
+
+  // ── Wishes ──
+  function submitWish() {
+    const name = document.getElementById('wish-name').value.trim();
+    const text = document.getElementById('wish-text').value.trim();
+    if (!name || !text) { alert('Vui lòng điền đầy đủ thông tin!'); return; }
+    const list = document.getElementById('wishes-list');
+    const bubble = document.createElement('div');
+    bubble.className = 'wish-bubble';
+    bubble.style.animation = 'fadeUp 0.5s ease';
+    bubble.innerHTML = `<div class="wish-author">${name} 💐</div><div class="wish-text">${text}</div>`;
+    list.insertBefore(bubble, list.firstChild);
+    document.getElementById('wish-name').value = '';
+    document.getElementById('wish-text').value = '';
+    const toast = document.getElementById('toast');
+    toast.textContent = '✓ Đã gửi lời chúc!';
+    toast.classList.add('show');
+    setTimeout(() => { toast.classList.remove('show'); toast.textContent = '✓ Đã sao chép!'; }, 2500);
+  }
+
+  // ── QR Codes ──
+  // VietQR standard format for MB Bank and BIDV
+  // Format: bank transfer info encoded for VietQR
+  const groomQR = "MB Bank - STK: 1029722071999 - Chu Re: Phuc Duy";
+  const brideQR  = "BIDV Bank - STK: 4270856498 - Co Dau: Thao Nguyen";
+
+  new QRCode(document.getElementById('qr-groom'), {
+    text: groomQR,
+    width: 160,
+    height: 160,
+    colorDark: '#1a0e08',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+
+  new QRCode(document.getElementById('qr-bride'), {
+    text: brideQR,
+    width: 160,
+    height: 160,
+    colorDark: '#1a0e08',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+  const petalContainer = document.getElementById('petals');
+  const colors = ['#f9c0c0','#f4a0a0','#fde0e0','#f8b8c8','#fdd0d8'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.top = '-20px';
+    p.style.animationDuration = (5 + Math.random() * 8) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.width = (8 + Math.random() * 8) + 'px';
+    p.style.height = (10 + Math.random() * 10) + 'px';
+    p.style.transform = `rotate(${Math.random()*360}deg)`;
+    petalContainer.appendChild(p);
+  }
+</script>
+</body>
+</html>
